@@ -18,12 +18,8 @@
     filhos.forEach(function(filho){ recipiente.appendChild(filho); });
   }
 
-
-  /* ===== Imagens ilustrativas =====
-     Cada <figure data-wiki="pt:Titulo|en:Title"> recebe uma imagem real da Wikipédia / Wikimedia Commons.
-     O endereço da imagem é descoberto pela API pública da Wikipédia (que sempre devolve uma imagem existente).
-     Se uma opção falhar, tenta a próxima; se todas falharem, a figura simplesmente não aparece. */
   function buscarImagemWiki(spec, sucesso, falha){
+    if(/^https?:\/\//i.test(spec)){ sucesso({ src: spec, pagina: '', externa: true }); return; }
     var pos = spec.indexOf(':');
     var lingua = spec.slice(0, pos);
     var titulo = spec.slice(pos + 1);
@@ -71,7 +67,7 @@
           img.decoding = 'async';
           fig.appendChild(img);
           var legenda = document.createElement('figcaption');
-          legenda.appendChild(document.createTextNode('Imagem: Wikimedia Commons / Wikipédia'));
+          legenda.appendChild(document.createTextNode(info.externa ? 'Imagem ilustrativa do exercício' : 'Imagem: Wikimedia Commons / Wikipédia'));
           if(info.pagina){
             legenda.appendChild(document.createTextNode(' · '));
             var link = document.createElement('a');
@@ -1045,12 +1041,7 @@
 
   var listaVideos = [
     { id: '-FDszFvCiWo', titulo: 'Primeiros socorros — vídeo inicial do Sanun', fonte: 'YouTube' },
-    { id: '7ug1S1aE_DU', titulo: 'Como fazer RCP em adultos e crianças', fonte: 'Dr. Lucas Silva, emergencista do Hospital Moinhos de Vento' },
-    { id: 'gGE18Z2IaBk', titulo: 'RCP (ressuscitação cardiopulmonar) em adultos', fonte: 'Playlist de primeiros socorros — Dra. Lucilia Santana' },
-    { id: 'bZUNrYdnnq4', titulo: 'RCP (ressuscitação cardiopulmonar) em crianças', fonte: 'Playlist de primeiros socorros — Dra. Lucilia Santana' },
-    { id: '91bJPaXAV_E', titulo: 'RCP (ressuscitação cardiopulmonar) em bebês', fonte: 'Playlist de primeiros socorros — Dra. Lucilia Santana' },
-    { id: 'LquiiQVKqKE', titulo: 'Como fazer massagem cardíaca em crianças e adultos', fonte: 'Primeiros socorros — Dr. Rafael' },
-    { id: 'LM3Cs9mCLeU', titulo: 'Massagem cardíaca em bebês', fonte: 'TV Saúde, com médico e enfermeira do SAMU' }
+    { id: '7ug1S1aE_DU', titulo: 'Como fazer RCP em adultos e crianças', fonte: 'Dr. Lucas Silva, emergencista do Hospital Moinhos de Vento' }
   ];
   var videoAtual = 0;
   var videosIndisponiveis = {};
@@ -1256,56 +1247,56 @@
 
   var partesCorpo = {
     cerebro: {
-      nome: 'Cérebro', icone: '🧠', cor: '#f2c9a0',
+      nome: 'Cérebro',
       funcao: 'O cérebro controla todo o corpo: pensamentos, movimentos, emoções e os sentidos. Ele comanda o funcionamento dos outros órgãos através do sistema nervoso, enviando e recebendo sinais pela medula espinhal e pelos nervos espalhados pelo corpo todo.',
       cuidados: ['Durma bem todas as noites', 'Use capacete em atividades de risco, como andar de bicicleta ou moto', 'Mantenha a mente ativa com leitura e novos aprendizados', 'Evite bebidas alcoólicas em excesso', 'Controle o estresse e cuide da saúde mental'],
       doencas: ['Enxaqueca', 'AVC (Acidente Vascular Cerebral)', 'Traumatismo craniano', 'Epilepsia'],
       curiosidade: 'O cérebro adulto tem cerca de 86 bilhões de neurônios e consome por volta de 20% de toda a energia que o corpo usa, mesmo representando só 2% do peso corporal.'
     },
     coracao: {
-      nome: 'Coração', icone: '❤️', cor: '#f6c6bd',
+      nome: 'Coração',
       funcao: 'O coração bombeia sangue para todo o corpo, levando oxigênio e nutrientes até cada célula e retirando substâncias que o corpo não precisa mais, como o gás carbônico.',
       cuidados: ['Pratique atividade física regularmente', 'Mantenha uma alimentação equilibrada, com pouco sal e gordura', 'Evite fumar', 'Controle o estresse', 'Faça check-ups e meça a pressão arterial periodicamente'],
       doencas: ['Hipertensão (pressão alta)', 'Arritmia cardíaca', 'Infarto', 'Insuficiência cardíaca'],
       curiosidade: 'O coração bate, em média, cerca de 100 mil vezes por dia, bombeando por volta de 7 mil litros de sangue — sem parar nenhum segundo.'
     },
     pulmoes: {
-      nome: 'Pulmões', icone: '🫁', cor: '#cdeeff',
+      nome: 'Pulmões',
       funcao: 'Os pulmões são responsáveis pela respiração: eles levam oxigênio para o sangue e retiram o gás carbônico que o corpo produz, através de milhões de pequenas bolsas chamadas alvéolos.',
       cuidados: ['Não fume e evite ambientes com fumaça', 'Pratique exercícios que ajudem a respiração', 'Fique atento à qualidade do ar', 'Tome as vacinas recomendadas, como a da gripe', 'Mantenha boa postura, que facilita a respiração'],
       doencas: ['Asma', 'Bronquite', 'Pneumonia', 'Enfisema pulmonar'],
       curiosidade: 'Se esticados, os alvéolos dos dois pulmões juntos cobririam uma área parecida com a de uma quadra de tênis.'
     },
     estomago: {
-      nome: 'Estômago', icone: '🍽️', cor: '#ffe9a8',
+      nome: 'Estômago',
       funcao: 'O estômago recebe os alimentos e começa o processo de digestão, usando ácidos e movimentos para quebrar a comida antes de passá-la para o intestino, onde os nutrientes são absorvidos.',
       cuidados: ['Faça as refeições em horários regulares', 'Mastigue bem os alimentos', 'Evite excesso de frituras e bebida alcoólica', 'Não se deite logo após comer', 'Evite comer rápido demais ou em grande quantidade de uma vez'],
       doencas: ['Gastrite', 'Úlcera', 'Refluxo gastroesofágico', 'Azia frequente'],
       curiosidade: 'O revestimento interno do estômago se renova completamente a cada poucos dias — isso impede que o próprio ácido gástrico, forte o bastante para digerir metal, machuque o órgão.'
     },
     figado: {
-      nome: 'Fígado', icone: '🫀', cor: '#d9a87a',
+      nome: 'Fígado',
       funcao: 'O fígado filtra o sangue, elimina substâncias tóxicas do corpo (incluindo álcool e medicamentos) e produz a bile, que ajuda a digerir gorduras. Também armazena energia na forma de glicogênio.',
       cuidados: ['Evite o consumo excessivo de álcool', 'Mantenha as vacinas contra hepatite em dia', 'Tenha uma alimentação equilibrada', 'Evite o uso indevido de medicamentos', 'Mantenha um peso saudável'],
       doencas: ['Hepatite', 'Esteatose hepática (gordura no fígado)', 'Cirrose'],
       curiosidade: 'O fígado é o único órgão interno capaz de se regenerar: mesmo removendo até 70% dele, consegue voltar praticamente ao tamanho original em poucos meses.'
     },
     rins: {
-      nome: 'Rins', icone: '🫘', cor: '#e3b8d4',
+      nome: 'Rins',
       funcao: 'Os rins filtram o sangue, eliminam substâncias que o corpo não precisa através da urina e ajudam a controlar a pressão arterial e o equilíbrio de água e sais do corpo.',
       cuidados: ['Beba bastante água ao longo do dia', 'Reduza o consumo de sal', 'Evite o uso excessivo de anti-inflamatórios', 'Controle a pressão arterial e o diabetes', 'Não segure a vontade de urinar por muito tempo'],
       doencas: ['Pedra nos rins (cálculo renal)', 'Infecção urinária', 'Insuficiência renal'],
       curiosidade: 'Juntos, os rins filtram todo o sangue do corpo cerca de 40 vezes por dia, processando por volta de 180 litros de líquido para produzir apenas 1 a 2 litros de urina.'
     },
     bracos: {
-      nome: 'Braços', icone: '💪', cor: '#f2c9a0',
+      nome: 'Braços',
       funcao: 'Os braços permitem que a gente pegue, carregue e manipule objetos, além de ajudar no equilíbrio do corpo. São formados por ossos, músculos, tendões e articulações que trabalham juntos no ombro, cotovelo e punho.',
       cuidados: ['Alongue antes de esforços físicos', 'Evite carregar peso excessivo de uma só vez', 'Mantenha uma boa postura ao usar o celular ou computador', 'Fortaleça a musculatura aos poucos', 'Faça pausas em movimentos repetitivos'],
       doencas: ['Fraturas', 'Tendinite', 'Luxação no ombro ou cotovelo', 'Bursite'],
       curiosidade: 'A mão sozinha tem 27 ossos — ou seja, mais de um quarto de todos os ossos do braço e da mão estão só nos dedos e no pulso.'
     },
     pernas: {
-      nome: 'Pernas', icone: '🦵', cor: '#f2c9a0',
+      nome: 'Pernas', 
       funcao: 'As pernas sustentam o corpo e permitem a locomoção: andar, correr, saltar e manter o equilíbrio. O fêmur, localizado na coxa, é o maior e mais forte osso do corpo humano.',
       cuidados: ['Alongue regularmente', 'Use calçados adequados para cada atividade', 'Hidrate-se bem, especialmente em dias de exercício', 'Evite ficar muito tempo na mesma posição', 'Fortaleça a musculatura das pernas aos poucos'],
       doencas: ['Varizes', 'Entorse no tornozelo', 'Cãibras', 'Trombose'],
@@ -1433,8 +1424,10 @@
     if(!dados) return;
     registrarConteudo('corpo', chave);
     var icone = document.getElementById('parteIcone');
-    icone.textContent = dados.icone;
-    icone.style.background = dados.cor;
+    if(icone){
+      icone.textContent = dados.icone || '';
+      if(dados.cor){ icone.style.background = dados.cor; }
+    }
     document.getElementById('parteNome').textContent = dados.nome;
     document.getElementById('parteFuncao').textContent = dados.funcao;
     document.getElementById('parteCuriosidade').textContent = dados.curiosidade;
@@ -1471,7 +1464,7 @@
 
   var gruposAlimentares = {
     cereais: {
-      nome: 'Cereais, pães e tubérculos', icone: '🌾', cor: '#f3dba0',
+      nome: 'Cereais, pães e tubérculos',
       porcoes: '5 a 6 porções por dia — é a base da alimentação, deve ser o grupo mais presente no dia a dia.',
       representantes: ['Arroz', 'Trigo (pão, macarrão)', 'Milho', 'Batata', 'Mandioca', 'Aveia'],
       beneficios: ['Principal fonte de energia (carboidratos)', 'Prefira versões integrais, ricas em fibras', 'Ajudam a manter a saciedade', 'Fornecem vitaminas do complexo B'],
@@ -1479,7 +1472,7 @@
       curiosidade: 'O trigo integral mantém o farelo e o gérmen do grão, por isso tem bem mais fibra e nutrientes do que a farinha branca refinada.'
     },
     verduras: {
-      nome: 'Verduras e legumes', icone: '🥦', cor: '#cdeec0',
+      nome: 'Verduras e legumes',
       porcoes: '3 porções por dia, de preferência variando as cores no prato.',
       representantes: ['Alface', 'Brócolis', 'Cenoura', 'Abobrinha', 'Tomate', 'Couve'],
       beneficios: ['Ricos em vitaminas, minerais e fibras', 'Ajudam a digestão', 'Baixa caloria e alta nutrição'],
@@ -1487,7 +1480,7 @@
       curiosidade: 'Quanto mais cores diferentes no prato, maior a variedade de vitaminas e antioxidantes — cada cor costuma indicar um nutriente diferente.'
     },
     frutas: {
-      nome: 'Frutas', icone: '🍎', cor: '#ffd9a8',
+      nome: 'Frutas',
       porcoes: '3 a 5 porções por dia, uma ótima opção de lanche entre as refeições.',
       representantes: ['Banana', 'Maçã', 'Laranja', 'Mamão', 'Manga', 'Melancia'],
       beneficios: ['Fonte de vitaminas, como a vitamina C', 'Ricas em fibras e antioxidantes', 'Boa opção de lanche saudável'],
@@ -1495,7 +1488,7 @@
       curiosidade: 'Comer a fruta inteira, em vez de só o suco coado, preserva as fibras — elas ajudam a digestão e dão mais saciedade.'
     },
     proteinas: {
-      nome: 'Leites, carnes, ovos e leguminosas', icone: '🍗', cor: '#f6c6bd',
+      nome: 'Leites, carnes, ovos e leguminosas',
       porcoes: '2 a 3 porções por dia, alternando entre as diferentes fontes.',
       representantes: ['Feijão', 'Lentilha', 'Ovos', 'Frango', 'Peixe', 'Leite e queijo'],
       beneficios: ['Fonte de proteínas para os músculos', 'Fornecem ferro e cálcio', 'Ajudam na formação e reparo dos tecidos'],
@@ -1503,7 +1496,7 @@
       curiosidade: 'A combinação de arroz com feijão forma uma proteína completa, tão boa quanto a da carne, com todos os aminoácidos essenciais.'
     },
     acucares: {
-      nome: 'Açúcares e gorduras', icone: '🍬', cor: '#dcd0f0',
+      nome: 'Açúcares e gorduras', 
       porcoes: 'Consumo moderado — é o grupo do topo da pirâmide, o que deve aparecer menos no dia a dia.',
       representantes: ['Doces', 'Refrigerantes', 'Frituras', 'Manteiga', 'Óleo'],
       beneficios: ['Fornecem energia rápida, mas devem ser consumidos com moderação', 'O excesso está ligado à obesidade e outras doenças'],
@@ -1766,7 +1759,7 @@
   ];
   var extrasAlongamento = [
   {
-    "wiki": "pt:Músculo_esternocleidomastóideo|en:Sternocleidomastoid_muscle",
+    "wiki": "https://th.bing.com/th/id/OIP.G3v3op8hyeGSnSrDNnS5LQHaGS?w=209&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
     "alt": "Músculos do pescoço",
     "musculos": "Trapézio superior, esternocleidomastóideo e escalenos, os músculos que ficam tensos com a má postura e o uso prolongado do celular e do computador.",
     "dica": "Mantenha os ombros relaxados e o olhar à frente. Incline a cabeça devagar, respire fundo e solte o ar ao longo do alongamento.",
@@ -1777,7 +1770,7 @@
     ]
   },
   {
-    "wiki": "pt:Músculo_deltoide|en:Deltoid_muscle",
+    "wiki": "https://th.bing.com/th/id/OIP.joy47gFIpF_dS2PO6nN8DQHaHa?w=206&h=205&c=7&r=0&o=7&pid=1.7&rm=3",
     "alt": "Músculo deltoide do ombro",
     "musculos": "Deltoide (parte de trás), músculos que sustentam a escápula e a musculatura do manguito rotador.",
     "dica": "Mantenha o braço na altura do peito, com o cotovelo esticado, e puxe suavemente com a outra mão, sem girar o tronco.",
@@ -1788,7 +1781,7 @@
     ]
   },
   {
-    "wiki": "pt:Coluna_vertebral|en:Vertebral_column",
+    "wiki": "https://turinha-static.pkds.it/blog/production/2020/03/22203337/7.jpg",
     "alt": "Coluna vertebral humana",
     "musculos": "Músculos oblíquos do abdome, quadrado lombar e grande dorsal, que ajudam a flexibilidade lateral do tronco.",
     "dica": "Mantenha os pés firmes na largura dos ombros, estenda-se para cima antes de inclinar e incline para o lado, sem girar o corpo.",
@@ -1799,7 +1792,7 @@
     ]
   },
   {
-    "wiki": "pt:Músculo_gastrocnêmio|en:Gastrocnemius_muscle",
+    "wiki": "https://th.bing.com/th/id/OIP.bWT2rYMfde4szyj55AUEuQAAAA?w=223&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
     "alt": "Músculo gastrocnêmio da panturrilha",
     "musculos": "Gastrocnêmio (o \"gêmeos\") e sóleo, os músculos da panturrilha, importantes para andar, correr e saltar.",
     "dica": "Mantenha o calcanhar de trás totalmente apoiado no chão, com o pé voltado para a frente e a perna de trás esticada.",
@@ -1810,7 +1803,7 @@
     ]
   },
   {
-    "wiki": "pt:Quadríceps_femoral|en:Quadriceps_femoris_muscle",
+    "wiki": "https://saocamilo-sp.br/wp-content/uploads/2020/04/noticia-content-a22-5.jpg",
     "alt": "Músculo quadríceps da coxa",
     "musculos": "Quadríceps femoral, o grande músculo da frente da coxa, responsável por esticar o joelho.",
     "dica": "Apoie uma mão na parede para manter o equilíbrio, mantenha os joelhos próximos e o quadril alinhado, com o abdome levemente contraído.",
@@ -1823,7 +1816,7 @@
 ];
   var extrasCalistenia = [
   {
-    "wiki": "pt:Polichinelo|en:Jumping_jack",
+    "wiki": "https://blogeducacaofisica.com.br/wp-content/uploads/2022/05/polichinelo.jpeg",
     "alt": "Exercício de polichinelo",
     "musculos": "Exercício de corpo inteiro: pernas, glúteos, ombros e coração. É um bom exercício aeróbico para aquecer.",
     "dica": "Aterrisse de forma suave, com os joelhos levemente flexionados, e mantenha o ritmo constante.",
@@ -1835,7 +1828,7 @@
     "alternativa": "Se tiver dor nas articulações, faça o passo lateral: afaste uma perna de cada vez, sem pular, e levante os braços."
   },
   {
-    "wiki": "pt:Agachamento|en:Squat_(exercise)",
+    "wiki": "https://th.bing.com/th/id/OIP.QYeEWKmYMaN2t3VL0CYqyQHaFC?w=191&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
     "alt": "Exercício de agachamento",
     "musculos": "Quadríceps, glúteos, músculos posteriores da coxa e abdome, que estabilizam o tronco.",
     "dica": "Aponte os joelhos na mesma direção dos pés, mantenha os calcanhares no chão, o peito aberto e o olhar à frente.",
@@ -1847,7 +1840,7 @@
     "alternativa": "Agache até onde conseguir manter a postura, ou use uma cadeira atrás de você como referência para sentar e levantar."
   },
   {
-    "wiki": "pt:Flexão_(exercício)|en:Push-up",
+    "wiki": "https://th.bing.com/th/id/OIP.tO54gBo7kf_mO0AiQ62r8QHaHa?w=174&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
     "alt": "Exercício de flexão de braço",
     "musculos": "Peitoral, tríceps, ombros (deltoide) e abdome.",
     "dica": "Mantenha o corpo alinhado, da cabeça aos calcanhares, e desça controlando o movimento, com os cotovelos a cerca de 45° do tronco.",
@@ -1859,7 +1852,7 @@
     "alternativa": "Apoie os joelhos no chão ou faça a flexão com as mãos na parede ou em uma bancada firme, e aumente a dificuldade aos poucos."
   },
   {
-    "wiki": "pt:Prancha_(exercício)|en:Plank_(exercise)",
+    "wiki": "https://th.bing.com/th/id/OIP.QLrXu5CzO-8aqLFIBfaorgHaE8?w=232&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
     "alt": "Exercício de prancha",
     "musculos": "Abdome (principalmente o transverso e o reto abdominal), ombros, glúteos e lombar, formando o chamado \"core\".",
     "dica": "Alinhe o corpo, contraia o abdome e os glúteos e continue respirando normalmente. Mantenha o olhar para o chão.",
@@ -1871,7 +1864,7 @@
     "alternativa": "Apoie os joelhos no chão ou faça intervalos menores, de 10 a 15 segundos, e aumente aos poucos."
   },
   {
-    "wiki": "pt:Avanço_(exercício)|en:Lunge_(exercise)",
+    "wiki": "https://tse1.mm.bing.net/th/id/OIP.TzncN2-FxKAp8bphgf8aygHaE8?r=0&pid=ImgDet&w=191&h=127&c=7&o=7&rm=3",
     "alt": "Exercício de afundo (passada)",
     "musculos": "Quadríceps, glúteos e músculos posteriores da coxa, além de trabalhar o equilíbrio.",
     "dica": "Dê um passo amplo o suficiente para o joelho da frente ficar sobre o tornozelo, e mantenha o tronco ereto e o abdome firme.",
@@ -2185,9 +2178,9 @@
       var conteudo = document.createElement('div');
       conteudo.className = 'guia-conteudo';
       var tituloSinais = document.createElement('h4');
-      tituloSinais.textContent = '👀 Como reconhecer';
+      tituloSinais.textContent = 'Como reconhecer';
       var tituloPassos = document.createElement('h4');
-      tituloPassos.textContent = '✅ O que fazer';
+      tituloPassos.textContent = 'O que fazer';
       var botaoPraticar = document.createElement('button');
       botaoPraticar.className = 'botao botao-secundario';
       botaoPraticar.style.marginTop = '14px';
@@ -2200,7 +2193,7 @@
       conteudo.appendChild(criarListaDeTextos(passos));
       if(alertas.length){
         var tituloAlertas = document.createElement('h4');
-        tituloAlertas.textContent = '🚑 Quando procurar ajuda';
+        tituloAlertas.textContent = 'Quando procurar ajuda';
         conteudo.appendChild(tituloAlertas);
         conteudo.appendChild(criarListaDeTextos(alertas));
       }
